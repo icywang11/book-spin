@@ -1,5 +1,6 @@
 import './style.css'
 import { authors, bookCount } from './authors.js'
+import { pupSwap } from './pup.js'
 
 const SLICE = 360 / authors.length
 
@@ -56,11 +57,11 @@ function buildWheel() {
 
   return `
     <svg class="wheel-svg" viewBox="0 0 800 800" role="img" aria-label="Icy's 书盘">
-      <circle cx="400" cy="400" r="396" fill="#5c4033" />
+      <circle cx="400" cy="400" r="396" fill="#24150f" />
       <g>${slices}</g>
-      <circle cx="400" cy="400" r="379" fill="none" stroke="rgba(244, 226, 190, 0.55)" stroke-width="5" />
-      <circle cx="400" cy="400" r="118" fill="#efe0c8" />
-      <circle cx="400" cy="400" r="118" fill="none" stroke="rgba(90, 60, 30, 0.28)" stroke-width="3" />
+      <circle cx="400" cy="400" r="379" fill="none" stroke="rgba(212, 180, 131, 0.45)" stroke-width="5" />
+      <circle cx="400" cy="400" r="118" fill="#3a2218" />
+      <circle cx="400" cy="400" r="118" fill="none" stroke="rgba(212, 180, 131, 0.35)" stroke-width="3" />
     </svg>
   `
 }
@@ -71,7 +72,7 @@ function emptyCard() {
     <span class="corner-seal" aria-hidden="true">今日</span>
     <p class="kicker">今日の一文</p>
     <h2 class="placeholder-title">还没有抽出今天的作者</h2>
-    <p class="hint">转盘停下后，会直接写下他的一句名言。点作者的名字，去那一页看代表作。</p>
+    <p class="hint">转盘停下后，会直接写下他的一句名言。点作者的名字，去翻他的书。</p>
   `
 }
 
@@ -84,7 +85,7 @@ function quoteCard(author, book) {
     <h2>
       <a class="author-name" href="./author.html?id=${encodeURIComponent(author.slug)}">${escapeHtml(author.name)}</a>
     </h2>
-    <p class="meta">点名字，打开这一页手帐里的代表作</p>
+    <p class="meta">点名字，翻开他的书</p>
     <blockquote>「${escapeHtml(book.quote)}」</blockquote>
     <p class="hint">再转一次，会换一位作者，名言也会换一句。</p>
   `
@@ -92,6 +93,8 @@ function quoteCard(author, book) {
 
 document.querySelector('#app').innerHTML = `
   <div class="grain" aria-hidden="true"></div>
+  ${pupSwap('pup-home-left')}
+  ${pupSwap('pup-home-right')}
   <main class="studio">
     <header class="topbar">
       <p class="brand-inline"><span>Icy's</span> 书盘</p>
@@ -135,7 +138,7 @@ function rotationFor(index) {
 function showAuthor(author) {
   const book = author.books[Math.floor(Math.random() * author.books.length)]
   card.innerHTML = quoteCard(author, book)
-  statusLine.textContent = `抽到了 ${author.name}。点名字看代表作。`
+  statusLine.textContent = `抽到了 ${author.name}。点名字翻开他的书。`
 }
 
 function spin() {
