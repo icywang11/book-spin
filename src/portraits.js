@@ -1,144 +1,121 @@
 /** Hand-ink oval portraits for the home-page marquee. */
 
 const LOOK = {
-  刘亮程: { hair: 'crop', extra: 'none', coat: 'robe' },
-  黑塞: { hair: 'recede', extra: 'round-glasses', coat: 'collar' },
-  尼采: { hair: 'wild', extra: 'stache', coat: 'collar' },
-  李明博: { hair: 'side', extra: 'rect-glasses', coat: 'suit' },
-  斯密: { hair: 'wig', extra: 'none', coat: 'stock' },
-  马基雅: { hair: 'cap', extra: 'beard-short', coat: 'renaissance' },
-  霍金: { hair: 'recede', extra: 'rect-glasses', coat: 'knit' },
-  曹天元: { hair: 'crop', extra: 'round-glasses', coat: 'knit' },
-  黄仁宇: { hair: 'side', extra: 'round-glasses', coat: 'suit' },
-  赫拉利: { hair: 'bald', extra: 'round-glasses', coat: 'knit' },
-  戴蒙德: { hair: 'recede', extra: 'beard', coat: 'collar' },
-  荒川弘: { hair: 'bob', extra: 'none', coat: 'knit' },
-  鲁迅: { hair: 'crop', extra: 'stache-luxun', coat: 'changshan' },
-  余华: { hair: 'crop', extra: 'rect-glasses', coat: 'collar' },
-  庄子: { hair: 'topknot', extra: 'beard-long', coat: 'robe' },
-  费曼: { hair: 'wild', extra: 'none', coat: 'collar' },
-  萨根: { hair: 'side', extra: 'none', coat: 'turtle' },
-  司马迁: { hair: 'guan', extra: 'beard-long', coat: 'robe' },
-  手冢: { hair: 'crop', extra: 'round-glasses', coat: 'knit' },
-  村上: { hair: 'silver', extra: 'none', coat: 'knit' },
-  加缪: { hair: 'side', extra: 'none', coat: 'coat' },
-  凯恩斯: { hair: 'recede', extra: 'stache', coat: 'suit' },
-  房龙: { hair: 'round', extra: 'round-glasses', coat: 'collar' },
-  柏拉图: { hair: 'bald', extra: 'beard-plato', coat: 'toga' },
-  刘慈欣: { hair: 'crop', extra: 'rect-glasses', coat: 'knit' },
-  钱钟书: { hair: 'recede', extra: 'round-glasses', coat: 'changshan' },
+  刘亮程: { hair: 'crop', extra: 'none', coat: '#6b3e28' },
+  黑塞: { hair: 'recede', extra: 'round-glasses', coat: '#3a2218' },
+  尼采: { hair: 'wild', extra: 'stache', coat: '#2e1a12' },
+  李明博: { hair: 'side', extra: 'rect-glasses', coat: '#24150f' },
+  斯密: { hair: 'wig', extra: 'none', coat: '#5c331f' },
+  马基雅: { hair: 'cap', extra: 'beard-short', coat: '#4a2418' },
+  霍金: { hair: 'recede', extra: 'rect-glasses', coat: '#3a2218' },
+  曹天元: { hair: 'crop', extra: 'round-glasses', coat: '#4a2c1e' },
+  黄仁宇: { hair: 'side', extra: 'round-glasses', coat: '#2e1a12' },
+  赫拉利: { hair: 'bald', extra: 'round-glasses', coat: '#3a2218' },
+  戴蒙德: { hair: 'recede', extra: 'beard', coat: '#4a2c1e' },
+  荒川弘: { hair: 'bob', extra: 'none', coat: '#6b3e28' },
+  鲁迅: { hair: 'crop', extra: 'stache-luxun', coat: '#3a2218' },
+  余华: { hair: 'crop', extra: 'rect-glasses', coat: '#4a2c1e' },
+  庄子: { hair: 'topknot', extra: 'beard-long', coat: '#5c331f' },
+  费曼: { hair: 'wild', extra: 'none', coat: '#3a2218' },
+  萨根: { hair: 'side', extra: 'none', coat: '#2e1a12' },
+  司马迁: { hair: 'guan', extra: 'beard-long', coat: '#6b3e28' },
+  手冢: { hair: 'crop', extra: 'round-glasses', coat: '#4a2c1e' },
+  村上: { hair: 'silver', extra: 'none', coat: '#3a2218' },
+  加缪: { hair: 'side', extra: 'none', coat: '#24150f' },
+  凯恩斯: { hair: 'recede', extra: 'stache', coat: '#2e1a12' },
+  房龙: { hair: 'round', extra: 'round-glasses', coat: '#5c331f' },
+  柏拉图: { hair: 'bald', extra: 'beard-plato', coat: '#6b3e28' },
+  刘慈欣: { hair: 'crop', extra: 'rect-glasses', coat: '#3a2218' },
+  钱钟书: { hair: 'recede', extra: 'round-glasses', coat: '#4a2c1e' },
 }
 
-function hairPaths(kind) {
+function hair(kind) {
   if (kind === 'bob') {
-    return `<path d="M18 38 q6-22 22-22 q16 0 22 22 v18 q-10-14-22-14 t-22 14z" fill="#3a2216"/>`
+    return `<path d="M21 34 c2-16 8-22 19-22 s17 6 19 22 v14 c-6-12-12-14-19-14s-13 2-19 14z" fill="#3a2216"/>`
   }
   if (kind === 'wild') {
-    return `<path d="M16 40 q2-18 12-24 q8-4 14 2 q6-10 16-6 q10 2 14 16 q4 8 2 18 h-8 q-6-16-18-16 t-18 12z" fill="#2a1810"/>`
+    return `<path d="M20 38 c0-18 6-26 12-26 4 0 6 4 8 2 3-6 8-8 12-4 5-4 12-2 14 10 2 8 1 16-1 20 h-6 c-2-12-8-16-15-16-8 0-14 6-18 14z" fill="#2a1810"/>`
   }
   if (kind === 'recede') {
-    return `<path d="M20 36 q8-10 20-8 q12-2 20 8 v8 q-12-10-20-8 t-20 10z" fill="#3a2216"/>`
+    return `<path d="M23 32 c6-8 12-10 17-8 6-2 14 0 18 8 v7 c-8-8-12-7-18-6-6 1-11 4-17 10z" fill="#3a2216"/>`
   }
   if (kind === 'bald') {
-    return `<path d="M24 34 q16-8 32 0" fill="none" stroke="#5a3824" stroke-width="1.4"/>`
+    return `<path d="M26 30 c8-6 20-6 28 0" fill="none" stroke="#5a3824" stroke-width="1.5" stroke-linecap="round"/>`
   }
   if (kind === 'wig') {
-    return `<path d="M17 32 q6-16 23-16 q17 0 23 16 v22 q-8-18-23-16 t-23 18z" fill="#e8dcc8" stroke="#5a3824" stroke-width="1.4"/>`
+    return `<path d="M20 30 c4-14 12-18 20-18s16 4 20 18 v16 c-6-14-12-16-20-16s-14 2-20 16z" fill="#efe4cc" stroke="#5a3824" stroke-width="1.2"/>`
   }
   if (kind === 'cap') {
-    return `<path d="M20 34 q20-18 40 0 l-4 8 q-16-10-32 0z" fill="#6b3e28"/><ellipse cx="40" cy="34" rx="22" ry="6" fill="#4a2c1e"/>`
+    return `<ellipse cx="40" cy="24" rx="20" ry="7" fill="#4a2c1e"/><path d="M22 28 c12-12 24-12 36 0" fill="#6b3e28"/>`
   }
   if (kind === 'topknot') {
-    return `<ellipse cx="40" cy="16" rx="7" ry="8" fill="#2a1810"/><path d="M22 36 q18-20 36 0 v10 q-12-14-18-12 t-18 14z" fill="#2a1810"/>`
+    return `<ellipse cx="40" cy="14" rx="6" ry="7" fill="#2a1810"/><path d="M22 34 c8-16 14-20 18-20s10 4 18 20 v8 c-8-12-12-14-18-14s-10 2-18 14z" fill="#2a1810"/>`
   }
   if (kind === 'guan') {
-    return `<rect x="32" y="10" width="16" height="10" rx="2" fill="#5c331f"/><path d="M20 34 q20-16 40 0 v8 q-14-12-20-10 t-20 12z" fill="#2a1810"/>`
+    return `<rect x="33" y="10" width="14" height="9" rx="1.5" fill="#5c331f"/><path d="M22 32 c12-14 24-14 36 0 v6 c-10-10-16-10-18-10s-8 0-18 12z" fill="#2a1810"/>`
   }
   if (kind === 'silver') {
-    return `<path d="M18 38 q8-20 22-20 q14 0 22 20 v10 q-10-14-22-12 t-22 14z" fill="#c4b49a"/>`
+    return `<path d="M21 34 c6-16 12-20 19-20s13 4 19 20 v8 c-6-12-11-14-19-14s-13 2-19 14z" fill="#c9bba4"/>`
   }
   if (kind === 'round') {
-    return `<path d="M17 40 q6-22 23-22 q17 0 23 22 v6 q-12-16-23-14 t-23 16z" fill="#4a2c1e"/>`
+    return `<path d="M20 36 c4-18 12-22 20-22s16 4 20 22 v6 c-7-14-13-16-20-16s-13 2-20 16z" fill="#3a2216"/>`
   }
   if (kind === 'side') {
-    return `<path d="M18 36 q10-18 22-18 q14 2 22 18 v10 q-8-12-22-10 t-22 12z" fill="#3a2216"/>`
+    return `<path d="M21 32 c8-14 14-16 19-16 8 0 16 4 19 16 v8 c-6-10-12-12-19-12s-13 2-19 14z" fill="#3a2216"/>`
   }
-  return `<path d="M19 36 q10-16 21-16 q12 0 21 16 v12 q-10-12-21-10 t-21 12z" fill="#3a2216"/>`
+  return `<path d="M22 32 c8-14 13-16 18-16s11 2 18 16 v10 c-6-10-11-12-18-12s-12 2-18 14z" fill="#3a2216"/>`
 }
 
-function extraPaths(kind) {
+function extra(kind) {
   if (kind === 'round-glasses') {
-    return `
-      <circle cx="32" cy="48" r="7" fill="none" stroke="#2a1810" stroke-width="1.6"/>
-      <circle cx="48" cy="48" r="7" fill="none" stroke="#2a1810" stroke-width="1.6"/>
-      <path d="M39 48 h2" stroke="#2a1810" stroke-width="1.4"/>`
+    return `<circle cx="33" cy="42" r="6.2" fill="none" stroke="#2a1810" stroke-width="1.5"/><circle cx="47" cy="42" r="6.2" fill="none" stroke="#2a1810" stroke-width="1.5"/><path d="M39.2 42h1.6" stroke="#2a1810" stroke-width="1.3"/>`
   }
   if (kind === 'rect-glasses') {
-    return `
-      <rect x="25" y="43" width="13" height="10" rx="1.5" fill="none" stroke="#2a1810" stroke-width="1.5"/>
-      <rect x="42" y="43" width="13" height="10" rx="1.5" fill="none" stroke="#2a1810" stroke-width="1.5"/>
-      <path d="M38 48 h4" stroke="#2a1810" stroke-width="1.3"/>`
+    return `<rect x="27" y="38" width="12" height="8.5" rx="1.2" fill="none" stroke="#2a1810" stroke-width="1.4"/><rect x="41" y="38" width="12" height="8.5" rx="1.2" fill="none" stroke="#2a1810" stroke-width="1.4"/><path d="M39 42h2" stroke="#2a1810" stroke-width="1.2"/>`
   }
   if (kind === 'stache' || kind === 'stache-luxun') {
-    const y = kind === 'stache-luxun' ? 61 : 60
-    return `<path d="M30 ${y} q10-6 20 0 q-8 4-10 3 t-10-3" fill="#2a1810"/>`
+    return `<path d="M31 53c6-5 12-5 18 0c-5 2-7 2-9 1s-4 1-9-1z" fill="#2a1810"/>`
   }
   if (kind === 'beard' || kind === 'beard-short') {
-    return `<path d="M30 62 q10 10 20 0 q-4 12-10 14 t-10-14" fill="#3a2216"/>`
+    return `<path d="M30 54c6 8 14 8 20 0c-2 10-8 14-10 14s-8-4-10-14z" fill="#3a2216"/>`
   }
   if (kind === 'beard-long' || kind === 'beard-plato') {
-    return `<path d="M28 60 q12 18 24 0 v10 q-8 16-12 18 t-12-16z" fill="#3a2216"/>`
+    return `<path d="M29 53c7 6 15 6 22 0v6c-4 14-8 18-11 20s-7-4-11-18z" fill="#3a2216"/>`
   }
   return ''
 }
 
-function coatPaths(kind) {
-  if (kind === 'robe' || kind === 'toga') {
-    return `<path d="M16 78 q24 14 48 0 v22 h-48z" fill="#6b3e28"/><path d="M40 78 v22" stroke="#d4b483" stroke-width="1.2"/>`
-  }
-  if (kind === 'suit' || kind === 'stock') {
-    return `<path d="M18 78 q22 10 44 0 l4 22 h-52z" fill="#3a2218"/><path d="M40 78 l-6 22 m6-22 l6 22" stroke="#d4b483" stroke-width="1.1"/>`
-  }
-  if (kind === 'turtle' || kind === 'knit') {
-    return `<path d="M20 80 q20 8 40 0 v20 h-40z" fill="#4a2c1e"/>`
-  }
-  if (kind === 'changshan') {
-    return `<path d="M17 78 q23 12 46 0 v22 h-46z" fill="#5c331f"/><circle cx="40" cy="90" r="1.4" fill="#d4b483"/>`
-  }
-  if (kind === 'renaissance' || kind === 'coat') {
-    return `<path d="M15 76 q25 14 50 0 v24 h-50z" fill="#4a2418"/>`
-  }
-  return `<path d="M18 78 q22 10 44 0 v22 h-44z" fill="#5c331f"/>`
-}
-
 export function portraitSvg(author, uid = '0') {
-  const look = LOOK[author.short] || { hair: 'crop', extra: 'none', coat: 'collar' }
-  const skin = '#e6c8a4'
-  const label = author.short.length > 3 ? author.short.slice(0, 2) : author.short
+  const look = LOOK[author.short] || { hair: 'crop', extra: 'none', coat: '#3a2218' }
   const clip = `ov-${author.slug}-${uid}`
   return `
-    <svg viewBox="0 0 80 96" aria-hidden="true">
+    <svg viewBox="0 0 80 100" aria-hidden="true">
       <defs>
-        <clipPath id="${clip}">
-          <ellipse cx="40" cy="46" rx="28" ry="34"/>
-        </clipPath>
+        <clipPath id="${clip}"><ellipse cx="40" cy="40" rx="27" ry="33"/></clipPath>
       </defs>
-      <ellipse cx="40" cy="46" rx="30" ry="36" fill="#6b3e28"/>
-      <ellipse cx="40" cy="46" rx="28" ry="34" fill="#f3e6cf"/>
+      <ellipse cx="40" cy="40" rx="29" ry="35" fill="#5c331f"/>
       <g clip-path="url(#${clip})">
-        <ellipse cx="40" cy="50" rx="28" ry="34" fill="${skin}"/>
-        ${coatPaths(look.coat)}
-        <ellipse cx="40" cy="48" rx="16" ry="19" fill="${skin}" stroke="#5a3824" stroke-width="1.2"/>
-        ${hairPaths(look.hair)}
-        <circle cx="33" cy="48" r="1.7" fill="#2a1810"/>
-        <circle cx="47" cy="48" r="1.7" fill="#2a1810"/>
-        ${extraPaths(look.extra)}
-        <path d="M36 56 q4 3 8 0" fill="none" stroke="#7a4a32" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="40" cy="40" rx="27" ry="33" fill="#edd6b0"/>
+        <path d="M8 58c18 22 46 22 64 0v30H8z" fill="${look.coat}"/>
+        <path d="M34 52h12v12c-2 4-10 4-12 0z" fill="#e2b889"/>
+        <ellipse cx="40" cy="40" rx="15" ry="18" fill="#e2b889" stroke="#6b3e28" stroke-width="1.1"/>
+        ${hair(look.hair)}
+        <ellipse cx="26" cy="42" rx="3.2" ry="4.2" fill="#e2b889"/>
+        <ellipse cx="54" cy="42" rx="3.2" ry="4.2" fill="#e2b889"/>
+        <circle cx="34" cy="41" r="1.6" fill="#2a1810"/>
+        <circle cx="46" cy="41" r="1.6" fill="#2a1810"/>
+        ${extra(look.extra)}
+        <path d="M36 48c2.4 2.4 5.6 2.4 8 0" fill="none" stroke="#7a4a32" stroke-width="1.15" stroke-linecap="round"/>
       </g>
-      <ellipse cx="40" cy="46" rx="28" ry="34" fill="none" stroke="#d4b483" stroke-width="1.6"/>
-      <text x="40" y="90" text-anchor="middle" fill="#f3e6cf" font-size="9" font-family="Klee One, serif">${label}</text>
+      <ellipse cx="40" cy="40" rx="27" ry="33" fill="none" stroke="#d4b483" stroke-width="1.7"/>
+      <text x="40" y="92" text-anchor="middle" fill="#f0e2cc" font-size="10">${author.short}</text>
     </svg>
   `
+}
+
+function rotated(list, n) {
+  const i = n % list.length
+  return list.slice(i).concat(list.slice(0, i))
 }
 
 function chipRow(authors, key) {
@@ -148,8 +125,7 @@ function chipRow(authors, key) {
         (author, i) => `
         <a class="portrait-chip" href="./author.html?id=${encodeURIComponent(author.slug)}" title="${author.name}">
           ${portraitSvg(author, `${key}${copy}${i}`)}
-        </a>
-      `,
+        </a>`,
       )
       .join('')
   return `<div class="marquee-row">${make('l')}${make('r')}</div>`
@@ -160,7 +136,9 @@ export function portraitBanner(authors) {
     <aside class="portrait-rail" aria-label="作者头像">
       <p class="banner-kicker">书盘里的人</p>
       <div class="marquee">${chipRow(authors, 'a')}</div>
-      <div class="marquee marquee-rev">${chipRow(authors, 'b')}</div>
+      <div class="marquee marquee-rev">${chipRow(rotated(authors, 6), 'b')}</div>
+      <div class="marquee">${chipRow(rotated(authors, 13), 'c')}</div>
+      <div class="marquee marquee-rev">${chipRow(rotated(authors, 20), 'd')}</div>
     </aside>
   `
 }
