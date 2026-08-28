@@ -17,9 +17,13 @@ npm run dev
 
 ## 挂到 GitHub Pages
 
-1. 把这个仓库推到 GitHub。
+仓库里已经有 GitHub Actions 工作流（`.github/workflows/pages.yml`）。
+
+1. 把代码推到 GitHub 的 `main` 分支。
 2. 打开仓库 **Settings → Pages**。
 3. Build and deployment 的 Source 选 **GitHub Actions**。
-4. 推送到 `main` 后，工作流会自动构建并发布。
+4. 第一次部署完成后，地址一般是：
+
+   `https://<你的用户名>.github.io/<仓库名>/`
 
 书单在 [`src/authors.js`](src/authors.js)。
