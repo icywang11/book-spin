@@ -490,14 +490,27 @@ blockquote {
   background: #5c331f;
 }
 
-.pup-gif {
+.pup-swap {
   position: fixed;
   z-index: 9;
   width: 132px;
   height: 132px;
-  object-fit: contain;
   pointer-events: none;
+}
+
+.pup-swap .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   animation: bob 1.5s ease-in-out infinite;
+}
+
+.pup-swap .wave {
+  animation:
+    bob 1.5s ease-in-out infinite,
+    pup-blink 0.8s steps(1) infinite;
 }
 
 .pup-home-left {
@@ -528,6 +541,13 @@ blockquote {
   0%,
   100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
+}
+
+@keyframes pup-blink {
+  0%,
+  49% { opacity: 0; }
+  50%,
+  100% { opacity: 1; }
 }
 
 .missing {
@@ -579,8 +599,10 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wheel-rotator.is-spinning,
+  .leaf.right.turn-next,
+  .leaf.right.turn-prev,
   .pup-swap .frame {
     animation: none;
-    transition: none;
   }
 }

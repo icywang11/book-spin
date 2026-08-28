@@ -1,3 +1,8 @@
 export function pupSwap(extraClass = '') {
-  return `<img class="pup-gif ${extraClass}" src="./pups/pup.gif" alt="" />`
+  return `
+    <div class="pup-swap ${extraClass}" aria-hidden="true">
+      <img class="frame sit" src="./pups/pup-sit.png" alt="" />
+      <img class="frame wave" src="./pups/pup-wave.png" alt="" />
+    </div>
+  `
 }
