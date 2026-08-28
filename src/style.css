@@ -321,6 +321,7 @@ body {
 
 .notebook {
   position: relative;
+  flex: 0 0 auto;
   min-height: 420px;
   padding: 42px 32px 32px 36px;
   border-radius: 2px;
