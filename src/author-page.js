@@ -74,9 +74,19 @@ if (!author) {
     left.innerHTML = `
       <p class="kicker">作者</p>
       <h1>${escapeHtml(author.name)}</h1>
-      <p class="meta">${escapeHtml(author.field)}</p>
+      <p class="meta">${escapeHtml(author.field)} · ${author.books.length} 本</p>
       <p class="page-no">${page + 1} / ${author.books.length}</p>
-      <p class="hint">右边是这一本。点右页，翻到下一本。</p>
+      <ol class="toc">
+        ${author.books
+          .map(
+            (book, i) => `
+              <li class="${i === page ? 'is-on' : ''}">
+                <button type="button" data-page="${i}">${escapeHtml(book.title)}</button>
+              </li>
+            `,
+          )
+          .join('')}
+      </ol>
     `
     right.innerHTML = `
       <p class="kicker">代表作</p>
@@ -88,13 +98,13 @@ if (!author) {
     next.disabled = page === author.books.length - 1
   }
 
-  function go(step) {
-    const target = page + step
-    if (turning || target < 0 || target >= author.books.length) return
+  function turnTo(target) {
+    if (turning || target === page || target < 0 || target >= author.books.length) return
     turning = true
+    const forward = target > page
     right.classList.remove('turn-next', 'turn-prev')
     void right.offsetWidth
-    right.classList.add(step > 0 ? 'turn-next' : 'turn-prev')
+    right.classList.add(forward ? 'turn-next' : 'turn-prev')
     window.setTimeout(() => {
       page = target
       paint()
@@ -105,13 +115,17 @@ if (!author) {
     }, 620)
   }
 
-  prev.addEventListener('click', () => go(-1))
-  next.addEventListener('click', () => go(1))
-  right.addEventListener('click', () => go(1))
-  left.addEventListener('click', () => go(-1))
+  prev.addEventListener('click', () => turnTo(page - 1))
+  next.addEventListener('click', () => turnTo(page + 1))
+  right.addEventListener('click', () => turnTo(page + 1))
+  left.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-page]')
+    if (!item) return
+    turnTo(Number(item.dataset.page))
+  })
   window.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') go(1)
-    if (event.key === 'ArrowLeft') go(-1)
+    if (event.key === 'ArrowRight') turnTo(page + 1)
+    if (event.key === 'ArrowLeft') turnTo(page - 1)
   })
 
   paint()
