@@ -35,9 +35,9 @@ function buildWheel() {
       const start = i * SLICE
       const end = (i + 1) * SLICE
       const mid = start + SLICE / 2
-      const pos = polar(cx, cy, 268, mid)
+      const pos = polar(cx, cy, 292, mid)
       const rotate = mid > 90 && mid < 270 ? mid + 180 : mid
-      const size = author.short.length > 3 ? 18 : 21
+      const size = author.short.length > 3 ? 17 : 20
       return `
         <path d="${ringSlice(cx, cy, 118, 378, start, end)}" fill="${author.color}" />
         <text
@@ -56,20 +56,37 @@ function buildWheel() {
 
   return `
     <svg class="wheel-svg" viewBox="0 0 800 800" role="img" aria-label="Icy's 书盘">
-      <circle cx="400" cy="400" r="396" fill="#1a120c" />
+      <circle cx="400" cy="400" r="396" fill="#5c4033" />
       <g>${slices}</g>
-      <circle cx="400" cy="400" r="379" fill="none" stroke="rgba(232, 196, 132, 0.55)" stroke-width="4" />
-      <circle cx="400" cy="400" r="118" fill="#140f0c" />
-      <circle cx="400" cy="400" r="118" fill="none" stroke="rgba(232, 196, 132, 0.7)" stroke-width="3" />
+      <circle cx="400" cy="400" r="379" fill="none" stroke="rgba(244, 226, 190, 0.55)" stroke-width="5" />
+      <circle cx="400" cy="400" r="118" fill="#efe0c8" />
+      <circle cx="400" cy="400" r="118" fill="none" stroke="rgba(90, 60, 30, 0.28)" stroke-width="3" />
     </svg>
   `
 }
 
 function emptyCard() {
   return `
-    <p class="kicker">今日作者</p>
+    <div class="holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="corner-seal" aria-hidden="true">今日</span>
+    <p class="kicker">今日の一文</p>
     <h2 class="placeholder-title">还没有抽出今天的作者</h2>
-    <p class="hint">一百多本书挤在一格转盘上会看不清，所以先抽作者。停下之后，点开他的代表作，再读一句名言。</p>
+    <p class="hint">转盘停下后，会直接写下他的一句名言。点作者的名字，去那一页看代表作。</p>
+  `
+}
+
+function quoteCard(author, book) {
+  return `
+    <div class="holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="corner-seal" aria-hidden="true">今日</span>
+    <p class="kicker">今日の一文</p>
+    <p class="genre">${escapeHtml(author.field)} · ${escapeHtml(book.title)}</p>
+    <h2>
+      <a class="author-name" href="./author.html?id=${encodeURIComponent(author.slug)}">${escapeHtml(author.name)}</a>
+    </h2>
+    <p class="meta">点名字，打开这一页手帐里的代表作</p>
+    <blockquote>「${escapeHtml(book.quote)}」</blockquote>
+    <p class="hint">再转一次，会换一位作者，名言也会换一句。</p>
   `
 }
 
@@ -93,9 +110,9 @@ document.querySelector('#app').innerHTML = `
             <span class="hub-cn">转</span>
           </button>
         </div>
-        <p class="wheel-caption" id="status">点大转盘，先抽出一位作者</p>
+        <p class="wheel-caption" id="status">点大转盘，抽出一位作者和一句名言</p>
       </section>
-      <section class="result" id="card">${emptyCard()}</section>
+      <section class="notebook" id="card">${emptyCard()}</section>
     </div>
   </main>
 `
@@ -108,7 +125,6 @@ const statusLine = document.querySelector('#status')
 
 let spinning = false
 let currentRotation = 0
-let currentAuthor = null
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function rotationFor(index) {
@@ -116,47 +132,16 @@ function rotationFor(index) {
   return ((-theta) % 360 + 360) % 360
 }
 
-function renderAuthor(author, selectedIndex = null) {
-  const works = author.books
-    .map((book, i) => {
-      const on = i === selectedIndex ? ' is-on' : ''
-      return `<li><button class="work${on}" type="button" data-index="${i}">${escapeHtml(book.title)}</button></li>`
-    })
-    .join('')
-
-  const picked = selectedIndex == null ? '' : `
-    <div class="quote-box">
-      <p class="genre">${escapeHtml(author.books[selectedIndex].title)}</p>
-      <blockquote>「${escapeHtml(author.books[selectedIndex].quote)}」</blockquote>
-    </div>
-  `
-
-  card.dataset.state = 'ready'
-  card.style.setProperty('--spine', author.color)
-  card.innerHTML = `
-    <p class="kicker">今日作者</p>
-    <p class="genre">${escapeHtml(author.field)}</p>
-    <h2>
-      <button class="author-name" type="button" id="author-open">${escapeHtml(author.name)}</button>
-    </h2>
-    <p class="author">点作者名字，或点下面任何一本代表作</p>
-    <ul class="works" id="works">${works}</ul>
-    ${picked}
-    <p class="hint">${selectedIndex == null ? '先选一本，名言会出现在这里。' : '还可以再点别的代表作。'}</p>
-  `
-}
-
 function showAuthor(author) {
-  currentAuthor = author
-  renderAuthor(author)
-  statusLine.textContent = `抽到了 ${author.name}。点开代表作。`
+  const book = author.books[Math.floor(Math.random() * author.books.length)]
+  card.innerHTML = quoteCard(author, book)
+  statusLine.textContent = `抽到了 ${author.name}。点名字看代表作。`
 }
 
 function spin() {
   if (spinning) return
   spinning = true
   hub.disabled = true
-  currentAuthor = null
   statusLine.textContent = '转起来了……'
 
   const index = Math.floor(Math.random() * authors.length)
@@ -198,25 +183,4 @@ stage.addEventListener('click', spin)
 hub.addEventListener('click', (event) => {
   event.stopPropagation()
   spin()
-})
-
-card.addEventListener('click', (event) => {
-  if (!currentAuthor) return
-  const authorBtn = event.target.closest('#author-open')
-  const workBtn = event.target.closest('.work')
-  if (authorBtn) {
-    const already = card.querySelector('.work.is-on')
-    if (already) {
-      renderAuthor(currentAuthor)
-      statusLine.textContent = `这是 ${currentAuthor.name} 的代表作。点一本看看。`
-      return
-    }
-    const pick = Math.floor(Math.random() * currentAuthor.books.length)
-    renderAuthor(currentAuthor, pick)
-    statusLine.textContent = `从 ${currentAuthor.name} 的书架里抽出一本。`
-    return
-  }
-  if (!workBtn) return
-  renderAuthor(currentAuthor, Number(workBtn.dataset.index))
-  statusLine.textContent = `正在读 ${currentAuthor.name}。`
 })

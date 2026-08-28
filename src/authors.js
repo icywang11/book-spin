@@ -1,7 +1,6 @@
 /**
  * Icy's 书盘
- * 转盘抽作者；点开作者的代表作，再读一句名言。
- * 大约 24 位作者、100 本以上。
+ * 转盘抽作者，立刻给出一句名言；点作者名字进入代表作页。
  */
 export const authors = [
   {
@@ -360,4 +359,73 @@ export const authors = [
   },
 ]
 
+const SLUGS = {
+  刘亮程: 'liu-liangcheng',
+  '赫尔曼·黑塞': 'hesse',
+  '弗里德里希·尼采': 'nietzsche',
+  李明博: 'lee-myung-bak',
+  '亚当·斯密': 'adam-smith',
+  '尼科洛·马基雅维利': 'machiavelli',
+  '史蒂芬·霍金': 'hawking',
+  曹天元: 'cao-tianyuan',
+  黄仁宇: 'huang-renyu',
+  '尤瓦尔·赫拉利': 'harari',
+  '贾雷德·戴蒙德': 'diamond',
+  荒川弘: 'arakawa',
+  鲁迅: 'luxun',
+  余华: 'yu-hua',
+  庄子: 'zhuangzi',
+  '理查德·费曼': 'feynman',
+  '卡尔·萨根': 'sagan',
+  司马迁: 'sima-qian',
+  手冢治虫: 'tezuka',
+  村上春树: 'murakami',
+  '阿尔贝·加缪': 'camus',
+  '约翰·梅纳德·凯恩斯': 'keynes',
+  '亨德里克·房龙': 'van-loon',
+  柏拉图: 'plato',
+  刘慈欣: 'liu-cixin',
+  钱钟书: 'qian-zhongshu',
+}
+
+const MAILLARD = [
+  ['#E8D5B5', '#3C2C24'],
+  ['#C49A6C', '#3C2C24'],
+  ['#8B5E3C', '#F6EAD6'],
+  ['#D4B896', '#3C2C24'],
+  ['#6B4A32', '#F6EAD6'],
+  ['#B87333', '#F6EAD6'],
+  ['#E2C9A0', '#3C2C24'],
+  ['#5C4033', '#F6EAD6'],
+  ['#C4A882', '#3C2C24'],
+  ['#9C6B4F', '#F6EAD6'],
+  ['#DDB892', '#3C2C24'],
+  ['#7A5238', '#F6EAD6'],
+  ['#E6D3B8', '#3C2C24'],
+  ['#A98467', '#3C2C24'],
+  ['#4A3428', '#F6EAD6'],
+  ['#C9A66B', '#3C2C24'],
+  ['#8C6244', '#F6EAD6'],
+  ['#F0E0C8', '#3C2C24'],
+  ['#6E4B36', '#F6EAD6'],
+  ['#D2B48C', '#3C2C24'],
+  ['#B8956E', '#3C2C24'],
+  ['#5A3E30', '#F6EAD6'],
+  ['#EAD7BE', '#3C2C24'],
+  ['#9A7054', '#F6EAD6'],
+  ['#C4B49A', '#3C2C24'],
+  ['#7D5A3C', '#F6EAD6'],
+]
+
+authors.forEach((author, i) => {
+  author.slug = SLUGS[author.name]
+  const pair = MAILLARD[i % MAILLARD.length]
+  author.color = pair[0]
+  author.ink = pair[1]
+})
+
 export const bookCount = authors.reduce((n, author) => n + author.books.length, 0)
+
+export function findAuthor(slug) {
+  return authors.find((author) => author.slug === slug)
+}
