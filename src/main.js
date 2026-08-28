@@ -1,6 +1,7 @@
 import './style.css'
 import { authors, bookCount } from './authors.js'
 import { pupSwap } from './pup.js'
+import { portraitBanner } from './portraits.js'
 
 const SLICE = 360 / authors.length
 
@@ -81,11 +82,11 @@ function quoteCard(author, book) {
     <div class="holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     <span class="corner-seal" aria-hidden="true">今日</span>
     <p class="kicker">今日の一文</p>
-    <p class="genre">${escapeHtml(author.field)} · ${escapeHtml(book.title)}</p>
+    <p class="genre">${escapeHtml(author.field)} · ${escapeHtml(author.country)} · ${escapeHtml(author.years)}</p>
     <h2>
       <a class="author-name" href="./author.html?id=${encodeURIComponent(author.slug)}">${escapeHtml(author.name)}</a>
     </h2>
-    <p class="meta">点名字，翻开他的书</p>
+    <p class="meta">${escapeHtml(book.title)} · 点名字，翻开他的书</p>
     <blockquote>「${escapeHtml(book.quote)}」</blockquote>
     <p class="hint">再转一次，会换一位作者，名言也会换一句。</p>
   `
@@ -115,7 +116,10 @@ document.querySelector('#app').innerHTML = `
         </div>
         <p class="wheel-caption" id="status">点大转盘，抽出一位作者和一句名言</p>
       </section>
-      <section class="notebook" id="card">${emptyCard()}</section>
+      <div class="side-col">
+        <section class="notebook" id="card">${emptyCard()}</section>
+        ${portraitBanner(authors)}
+      </div>
     </div>
   </main>
 `

@@ -74,7 +74,8 @@ if (!author) {
     left.innerHTML = `
       <p class="kicker">作者</p>
       <h1>${escapeHtml(author.name)}</h1>
-      <p class="meta">${escapeHtml(author.field)} · ${author.books.length} 本</p>
+      <p class="facts">${escapeHtml(author.country)} · ${escapeHtml(author.years)} · ${escapeHtml(author.field)}</p>
+      <p class="author-blurb">${escapeHtml(author.bio)}</p>
       <p class="page-no">${page + 1} / ${author.books.length}</p>
       <ol class="toc">
         ${author.books
@@ -91,7 +92,10 @@ if (!author) {
     right.innerHTML = `
       <p class="kicker">代表作</p>
       <h2>${escapeHtml(work.title)}</h2>
+      <p class="facts">${escapeHtml(author.name)} · ${escapeHtml(author.country)} · ${escapeHtml(author.years)}</p>
       <blockquote>「${escapeHtml(work.quote)}」</blockquote>
+      <p class="work-note">${escapeHtml(work.note)}</p>
+      <p class="author-blurb">${escapeHtml(author.bio)}</p>
       <p class="page-corner" aria-hidden="true">翻</p>
     `
     prev.disabled = page === 0
